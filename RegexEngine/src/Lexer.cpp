@@ -18,7 +18,7 @@ public:
 
 	std::optional<char> _getCurrentChar()
 	{
-		if(position < length)
+		if(position >= length)
 		{
 			return std::nullopt;
 		}

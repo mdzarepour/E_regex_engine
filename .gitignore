@@ -7,10 +7,13 @@
 *.sln.docstates
 
 # Build outputs
-Debug/
-Release/
+[Dd]ebug/
+[Rr]elease/
 x64/
 x86/
+Win32/
+ARM/
+ARM64/
 out/
 build/
 
@@ -25,6 +28,7 @@ ipch/
 *.idb
 *.tlog/
 *.lastbuildstate
+*.recipe
 
 # C++ compiled files
 *.exe
@@ -35,3 +39,8 @@ ipch/
 # Visual Studio cache
 *.VC.db
 *.VC.VC.opendb
+*.VC.db-shm
+*.VC.db-wal
+*.opendb
+*.sdf
+*.opensdf
