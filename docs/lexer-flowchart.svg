@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1280" width="1500" height="1280" font-family="Segoe UI,Helvetica,Arial,sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#444"/></marker></defs>
+<rect width="1500" height="1280" fill="#fff"/>
+<text x="750" y="30" text-anchor="middle" font-size="22" font-weight="700" fill="#111">Lexer flowchart: tokenize()</text>
+<rect x="580" y="50" width="340" height="52" rx="26" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="750.0" y="81.0" text-anchor="middle" font-size="14" fill="#111" >Pattern string, e.g. \d+\(?=px\)</text>
+<rect x="580" y="125" width="340" height="52" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="750.0" y="147.0" text-anchor="middle" font-size="14" fill="#111" >Initialize Lexer</text>
+<text x="750.0" y="165.0" text-anchor="middle" font-size="14" fill="#111" >position = 0, tokens = []</text>
+<path d="M750,102V125" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M750,177V205" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<polygon points="750,205.0 870.0,250 750,295.0 630.0,250" fill="#fff9c4" stroke="#a16207" stroke-width="1.5"/>
+<text x="750" y="255" text-anchor="middle" font-size="14" fill="#111">position &lt; length ?</text>
+<path d="M750,295V325" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="760" y="314" font-size="13" font-weight="700" fill="#1d4ed8">Yes</text>
+<rect x="580" y="325" width="340" height="52" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="750.0" y="347.0" text-anchor="middle" font-size="14" fill="#111" >Get current character</text>
+<text x="750.0" y="365.0" text-anchor="middle" font-size="14" fill="#111" >c = pattern[position]</text>
+<path d="M750,377V395" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<polygon points="750,395.0 890.0,445 750,495.0 610.0,445" fill="#fff9c4" stroke="#a16207" stroke-width="1.5"/>
+<text x="750" y="441" text-anchor="middle" font-size="14" fill="#111">What kind of</text>
+<text x="750" y="459" text-anchor="middle" font-size="14" fill="#111">character is c ?</text>
+<rect x="1010" y="225" width="220" height="50" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text x="1120.0" y="255.0" text-anchor="middle" font-size="14" fill="#111" >Add EndOfFile token</text>
+<rect x="1010" y="300" width="220" height="50" rx="25" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="1120.0" y="330.0" text-anchor="middle" font-size="14" fill="#111" >Return token list</text>
+<path d="M870,250H1010" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="925" y="242" font-size="13" font-weight="700" fill="#1d4ed8">No</text>
+<path d="M1120,275V300" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="545" width="440" height="520" rx="14" fill="#e1f5ff" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="44" y="571" font-size="15" font-weight="700" fill="#111">Escape sequence  ( \ )</text>
+<rect x="490" y="545" width="440" height="520" rx="14" fill="#fff4e1" stroke="#fb923c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="504" y="571" font-size="15" font-weight="700" fill="#111">Group detection  ( ( )</text>
+<rect x="950" y="545" width="330" height="520" rx="14" fill="#e8f5e9" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="964" y="571" font-size="15" font-weight="700" fill="#111">Special characters</text>
+<rect x="1295" y="545" width="190" height="110" rx="14" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1309" y="571" font-size="15" font-weight="700" fill="#111">Regular character</text>
+<path d="M750,495V520H250V545" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="250" y="512" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Backslash  \</text>
+<path d="M750,495V520H710V545" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="710" y="512" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Open paren  (</text>
+<path d="M750,495V520H1115V545" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1115" y="512" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Special symbol</text>
+<path d="M750,495V520H1390V545" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1390" y="512" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Anything else</text>
+<rect x="60" y="595" width="380" height="50" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="250.0" y="625.0" text-anchor="middle" font-size="14" fill="#111" >Skip the backslash, read the next char</text>
+<path d="M250,645V670" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<polygon points="250,675.0 350.0,710 250,745.0 150.0,710" fill="#fff9c4" stroke="#a16207" stroke-width="1.5"/>
+<text x="250" y="715" text-anchor="middle" font-size="14" fill="#111">Which char?</text>
+<path d="M250,745V770" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="60" y="770" width="380" height="220" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="797.0" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">d D w W s S</text>
+<text x="170" y="797.0" font-size="13" fill="#111">Predefined: DIGIT, WORD, WHITESPACE...</text>
+<line x1="60" y1="814" x2="440" y2="814" stroke="#cbd5e1"/>
+<text x="72" y="841.0" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">b B</text>
+<text x="170" y="841.0" font-size="13" fill="#111">WORD_BOUNDARY / NON_WORD_BOUNDARY</text>
+<line x1="60" y1="858" x2="440" y2="858" stroke="#cbd5e1"/>
+<text x="72" y="885.0" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">1 - 9</text>
+<text x="170" y="885.0" font-size="13" fill="#111">BACKREF (collect all the digits)</text>
+<line x1="60" y1="902" x2="440" y2="902" stroke="#cbd5e1"/>
+<text x="72" y="929.0" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">n t r</text>
+<text x="170" y="929.0" font-size="13" fill="#111">CHAR token  (\n  \t  \r)</text>
+<line x1="60" y1="946" x2="440" y2="946" stroke="#cbd5e1"/>
+<text x="72" y="973.0" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">other</text>
+<text x="170" y="973.0" font-size="13" fill="#111">CHAR token  (escaped literal)</text>
+<line x1="162" y1="770" x2="162" y2="990" stroke="#cbd5e1"/>
+<rect x="520" y="595" width="380" height="50" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="710.0" y="625.0" text-anchor="middle" font-size="14" fill="#111" >Skip "(", then peek at the next char</text>
+<path d="M710,645V670" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<polygon points="710,675.0 810.0,710 710,745.0 610.0,710" fill="#fff9c4" stroke="#a16207" stroke-width="1.5"/>
+<text x="710" y="715" text-anchor="middle" font-size="14" fill="#111">Is it '?'</text>
+<path d="M710,745V770" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="520" y="770" width="380" height="264" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+<text x="532" y="797.0" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">no ?</text>
+<text x="610" y="797.0" font-size="13" fill="#111">LEFT_PAREN token</text>
+<line x1="520" y1="814" x2="900" y2="814" stroke="#cbd5e1"/>
+<text x="532" y="841.0" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">?:</text>
+<text x="610" y="841.0" font-size="13" fill="#111">NON_CAPTURING   (?:</text>
+<line x1="520" y1="858" x2="900" y2="858" stroke="#cbd5e1"/>
+<text x="532" y="885.0" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">?=</text>
+<text x="610" y="885.0" font-size="13" fill="#111">LOOKAHEAD_POS   (?=</text>
+<line x1="520" y1="902" x2="900" y2="902" stroke="#cbd5e1"/>
+<text x="532" y="929.0" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">?!</text>
+<text x="610" y="929.0" font-size="13" fill="#111">LOOKAHEAD_NEG   (?!</text>
+<line x1="520" y1="946" x2="900" y2="946" stroke="#cbd5e1"/>
+<text x="532" y="973.0" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">?&lt;=</text>
+<text x="610" y="973.0" font-size="13" fill="#111">LOOKBEHIND_POS   (?&lt;=</text>
+<line x1="520" y1="990" x2="900" y2="990" stroke="#cbd5e1"/>
+<text x="532" y="1017.0" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">?&lt;!</text>
+<text x="610" y="1017.0" font-size="13" fill="#111">LOOKBEHIND_NEG   (?&lt;!</text>
+<line x1="602" y1="770" x2="602" y2="1034" stroke="#cbd5e1"/>
+<rect x="980" y="595" width="270" height="50" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="1115.0" y="625.0" text-anchor="middle" font-size="14" fill="#111" >Look up the symbol</text>
+<path d="M1115,645V670" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="980" y="670" width="270" height="377" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+<text x="992" y="689.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">*</text>
+<text x="1040" y="689.5" font-size="13" fill="#111">STAR</text>
+<line x1="980" y1="699" x2="1250" y2="699" stroke="#cbd5e1"/>
+<text x="992" y="718.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">+</text>
+<text x="1040" y="718.5" font-size="13" fill="#111">PLUS</text>
+<line x1="980" y1="728" x2="1250" y2="728" stroke="#cbd5e1"/>
+<text x="992" y="747.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">?</text>
+<text x="1040" y="747.5" font-size="13" fill="#111">QUESTION</text>
+<line x1="980" y1="757" x2="1250" y2="757" stroke="#cbd5e1"/>
+<text x="992" y="776.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">{</text>
+<text x="1040" y="776.5" font-size="13" fill="#111">LEFT_BRACE</text>
+<line x1="980" y1="786" x2="1250" y2="786" stroke="#cbd5e1"/>
+<text x="992" y="805.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">}</text>
+<text x="1040" y="805.5" font-size="13" fill="#111">RIGHT_BRACE</text>
+<line x1="980" y1="815" x2="1250" y2="815" stroke="#cbd5e1"/>
+<text x="992" y="834.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">,</text>
+<text x="1040" y="834.5" font-size="13" fill="#111">COMMA</text>
+<line x1="980" y1="844" x2="1250" y2="844" stroke="#cbd5e1"/>
+<text x="992" y="863.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">|</text>
+<text x="1040" y="863.5" font-size="13" fill="#111">PIPE</text>
+<line x1="980" y1="873" x2="1250" y2="873" stroke="#cbd5e1"/>
+<text x="992" y="892.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">[</text>
+<text x="1040" y="892.5" font-size="13" fill="#111">LEFT_BRACKET</text>
+<line x1="980" y1="902" x2="1250" y2="902" stroke="#cbd5e1"/>
+<text x="992" y="921.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">]</text>
+<text x="1040" y="921.5" font-size="13" fill="#111">RIGHT_BRACKET</text>
+<line x1="980" y1="931" x2="1250" y2="931" stroke="#cbd5e1"/>
+<text x="992" y="950.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">^</text>
+<text x="1040" y="950.5" font-size="13" fill="#111">CARET</text>
+<line x1="980" y1="960" x2="1250" y2="960" stroke="#cbd5e1"/>
+<text x="992" y="979.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">$</text>
+<text x="1040" y="979.5" font-size="13" fill="#111">DOLLAR</text>
+<line x1="980" y1="989" x2="1250" y2="989" stroke="#cbd5e1"/>
+<text x="992" y="1008.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">.</text>
+<text x="1040" y="1008.5" font-size="13" fill="#111">DOT</text>
+<line x1="980" y1="1018" x2="1250" y2="1018" stroke="#cbd5e1"/>
+<text x="992" y="1037.5" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#111">-</text>
+<text x="1040" y="1037.5" font-size="13" fill="#111">DASH</text>
+<line x1="1032" y1="670" x2="1032" y2="1047" stroke="#cbd5e1"/>
+<rect x="1310" y="590" width="160" height="50" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="1390.0" y="611.0" text-anchor="middle" font-size="14" fill="#111" >CHAR token</text>
+<text x="1390.0" y="629.0" text-anchor="middle" font-size="14" fill="#111" >value = c</text>
+<path d="M250,1065V1085H750V1110" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M710,1065V1085H750V1110" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1115,1065V1085H750V1110" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1390,655V1085H750" fill="none" stroke="#444" stroke-width="1.6"/>
+<rect x="600" y="1110" width="300" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="750.0" y="1131.0" text-anchor="middle" font-size="14" fill="#111" >Add token to list</text>
+<text x="750.0" y="1149.0" text-anchor="middle" font-size="14" fill="#111" >tokens.push_back(token)</text>
+<path d="M750,1160V1190" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="600" y="1190" width="300" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="750.0" y="1211.0" text-anchor="middle" font-size="14" fill="#111" >Advance past the token</text>
+<text x="750.0" y="1229.0" text-anchor="middle" font-size="14" fill="#111" >position += token length</text>
+<path d="M600,1215H10V250H630" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="20" y="1240" font-size="13" fill="#555">Loop back: repeat until position reaches the end of the pattern</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphMjdhYmIxMy03MmZmLTRiZWQtYTg5MS0zZmVhMWQ4ZWNmZjQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaH4wh+8gRFJRmKzAMNxB240AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjZTg3NWQ1YS01ZGI2LTQ5ZTUtODQ4ZS1lNThhZDAyYWE2OTNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoa94GKK1PXWI0agKiBV0GWwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggqHMT1bHakU8KFFyXfhMJ5YfdGE9z+gQyJLFBHfI8NsSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOCON0aKX/pnS3R6McTdvysAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGVHdHP56POs3ffk4HacE6NXThReFCYfcoNlWdmITfNrZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTgEZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmEyN2FiYjEzLTcyZmYtNGJlZC1hODkxLTNmZWExZDhlY2ZmNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmFiNjhjNmVlLTgzYmYtNDQxMy1hMzc1LTE2YjRhYjIxNjc3MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCocxPVsdqRTwoUXJd+Ewnlh90YT3P6BDIksUEd8jw2xKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggjHEsY2uJpb9mTgfD0VhRimcjlgXRKy0mVlblx0dKBmOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggX16q9X/esV6aJKl84pWewIPTVSVHxRzdamYl6LhC3S50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOz9VbTd6SnMDPHNZbirYgzcq/8IEXXQpYR+bVFQRAvyAQT4os4YgDQ/8krGe5jUgLyMvTpwtCXh4c7stIf5u08=</c2pa:manifest></metadata></svg>
